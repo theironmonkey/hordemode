@@ -1,0 +1,242 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Horde Mode | Tabletop Companion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1116;color:#eeeae2;font:15px system-ui}header,nav,main{max-width:1040px;margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{height:72px}nav b,small{font:bold 11px system-ui;letter-spacing:2px;text-transform:uppercase}nav b{display:flex;align-items:center;gap:12px}svg{vertical-align:middle}button,input,select{font:inherit;color:inherit;background:#222831;border:1px solid #383f49;padding:10px 14px;border-radius:6px;min-width:0}button,summary{cursor:pointer}button:hover,summary:hover{color:#ffae77;border-color:#e3824a}header{position:relative;overflow:hidden;border-radius:12px;background:#272933;padding:43px 36px;isolation:isolate}header svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}h1,h2,h3{font-family:Georgia;margin:0}h1{font-size:clamp(40px,6vw,72px);letter-spacing:-3px;margin:6px 0}small,a,.accent{color:#ff995f}p{color:#acb5c1;margin:6px 0;line-height:1.5}header p{color:#e2d8d1}section,details,dialog{background:#191e26;border:1px solid #303640;border-radius:10px;padding:24px;margin:18px 0}main{padding-bottom:44px}h2{font-size:25px}section>.row{padding:17px 0;border-bottom:1px solid #303741}section>.row:last-child{border:0;padding-bottom:0}strong{font-size:16px}section p,button,summary{font-size:14px}button,summary{font-weight:600}.choice{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:55%}.choice button{padding:11px 3px}.on{background:#402b23;color:#ffac79;border-color:#f18a52}.primary{background:#ff9256;color:#20160f;border:none;padding:14px 28px}.primary:hover{background:#ffad79;color:black}summary{list-style:none}summary:after{content:'+';float:right;color:#ff995f}details[open] summary:after{content:'−'}dialog{margin:auto;width:min(600px,94vw);color:inherit}dialog::backdrop{background:#000a}input[type=number]{width:74px}input[type=text]{width:45%}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{background:#11161d;padding:16px;border-radius:8px;margin-top:14px}.tile b{font:32px Georgia;display:block;margin:8px 0}.tile button{padding:7px 11px}.tile input{width:58px;padding:6px}label{display:block;margin:9px 0}button:disabled{opacity:.4;cursor:default}#log{max-height:240px;overflow:auto}body{padding:0 20px}@media(max-width:760px){body{padding:0 12px}.choice{width:100%}header{padding:32px 16px;background:#14171e}header svg{opacity:.6}section,details{padding:15px}.grid{grid-template-columns:1fr 1fr}nav b{letter-spacing:1px}.tile{padding:10px}.primary{width:100%}input[type=text]{width:100%}}
+.portrait{display:block;margin:10px auto;max-width:180px;width:100%}.portrait img{width:100%;border-radius:5%;vertical-align:middle;transition:transform .2s}.portrait img:hover{position:relative;z-index:3;transform:scale(1.45)}.tile{min-width:0}.tile strong{overflow-wrap:anywhere}.row>div{max-width:100%}@media(max-width:760px){.portrait img:hover{transform:none}.tile button{padding:6px}.tile input{width:45px}} .paste{padding:16px 0}.paste textarea{width:100%;min-height:155px;resize:vertical;margin:12px 0;color:#eee;background:#10151b;border:1px solid #49525c;border-radius:8px;padding:14px;font:15px/1.6 monospace}.listgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;max-height:55vh;overflow:auto}.paste select{width:100%}#progress,#notice{color:#ffb582}.row button{margin:2px}.tile p{overflow-wrap:anywhere}.flips{display:flex;gap:12px;flex-wrap:wrap}.flips .portrait{width:100px;margin:8px 0}#extra{max-width:100%}</style>
+<nav><b><svg width="30" height="34" viewBox="0 0 30 34" fill="#ff9658"><path d="M1 2l9 5 5-7 5 7 9-5-3 21-11 10L4 23z"/><path fill="#14181f" d="M6 10l7 3v5l-6-3zm18 0-7 3v5l6-3zm-9 9 3 5-3 3-3-3z"/></svg>Tabletop Companion</b><button onclick="guide.showModal()">☰　Quick guide</button></nav>
+<header><svg id=art viewBox="0 0 1040 210" preserveAspectRatio="xMidYMid slice"></svg><small>Co-op Magic　 /　 v1.1</small><h1>Horde Mode</h1><p>One shared life total. One relentless horde.</p></header>
+<main id=app></main>
+<dialog id=guide><div class=row><h2>Quick guide</h2><button onclick="guide.close()">Close</button></div>
+<h3>1 · Prepare</h3><p>Use the same deck format. Play survivor turns simultaneously. A knockout leaves the team’s life and horde reveal multiplier unchanged.</p>
+<h3>2 · Reveal</h3><p>Poison mills its value at upkeep, then drops by one. Resolve upkeep triggers. X is the starting Swells count. Play summons, permanents, sorceries, then Swells. The horde pays taxes, accepts optional effects and chooses randomly among legal targets.</p>
+<h3>3 · Combat</h3><p>Each counter is one body with haste and trample. Each stun holds back one body. Assign highest ranks to highest loyalty first. Enter damage absorbed by blockers and bodies killed separately. Each blocker hits one body unless it has trample. Menace requires two blockers. Excess damage passes through walkers to the pool.</p>
+<h3>4 · Last Stand</h3><p>Damage mills cards. Infect adds poison instead. After the final library empties, damage sacrifices bodies by toughness, weakest rank first. Each reveal exiles a graveyard card for one Common. Clear all bodies to win. Zero life or no survivors means defeat.</p>
+<a target=_blank href="https://docs.google.com/document/d/15YNft7rTLUKeEL3sqKLZmlfIgSIKijlETLTvcUHvPBQ/edit?tab=t.0">Full rules ↗</a>　<a target=_blank href="https://docs.google.com/document/d/1IpImOb1KYF2F3f50FxuD7BukPt-4_oJsIXrkR_V0Kc8/edit?tab=t.0">Quick play guide ↗</a></dialog>
+<script>
+const hordeStorage=(()=>{
+ const memory=new Map()
+ let persistent=true
+ return {
+ getItem(k){if(persistent)try{return window.localStorage.getItem(k)}catch{persistent=false}
+ return memory.get(k)??null},
+ setItem(k,v){memory.set(k,String(v));if(persistent)try{window.localStorage.setItem(k,v)}catch{persistent=false}}
+ }
+})()
+
+let seed=45,R=()=> (seed=seed*16807%2147483647)/2147483647
+let scene='<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#553b42"/><stop offset="1" stop-color="#fd8650"/></linearGradient><linearGradient id="fade"><stop stop-color="#171b24"/><stop offset=".33" stop-color="#171b24"/><stop offset=".76" stop-color="#171b24" stop-opacity="0"/></linearGradient></defs><rect width="1040" height="210" fill="url(#sky)"/><circle cx="779" cy="101" r="79" fill="#ffad62"/>'
+for(let i=0;i<52;i++)scene+='<path fill="#ffbf8c" opacity=".19" d="M'+R()*1040+' '+R()*145+'l'+(R()*150)+' -3 -40 5z"/>'
+for(let j=0;j<3;j++){scene+='<path fill="'+['#975049','#613841','#352732'][j]+'" d="M0 210 '+Array.from({length:130},(_,i)=>'L'+i*8.2+' '+(90+j*32+Math.sin(i*.23+j)*21-R()*32)).join(' ')+' V220Z"/>'}
+for(let [x,y,w] of [[724,102,22],[750,65,21],[774,87,28],[800,49,18],[825,96,14],[852,118,16]])scene+='<g transform="translate('+x+' '+y+')"><path fill="#231e28" d="M0 110V0h-4L'+w/2+' -32 '+(w+4)+' 0h-4v110Z"/><path stroke="#ff9356" stroke-width="3" d="M7 8v7m0 9v5"/></g>'
+scene+='<path fill="#181923" d="M0 210L680 167 735 135 807 119 885 152 1040 93V210Z"/>'
+for(let i=0;i<87;i++){let x=380+R()*690,y=176+R()*45;scene+='<g fill="#10141b" transform="translate('+x+' '+y+') rotate('+ (R()*40-20)+')"><circle r="7"/><path d="M-14 45V10Q0 -4 14 10V45Z M9 27V-37l-3 -2 5 -15 4 15-3 2v65Z"/></g>'}
+art.innerHTML=scene+'<rect width="1040" height="210" fill="url(#fade)"/>'
+</script><script>
+const draftKey='horde-list-v1', by=id=>document.getElementById(id)
+const intro='Creatures become summons. Lands add one Swells each. Resolve other effects at the table. Use the front face for double-faced cards. Tokens and {noDeck} entries are included. Only sideboards and maybeboards are skipped. The first rank tag is selected by default. You can change it below.'
+function parseList(raw){
+ let map=new Map(),bad=[],skip=false,total=0,excluded=0
+ for(let line of raw.split(/\r?\n/)){
+ let l=line.trim().replace(/^[#\/\s]+/,'')
+ if(!l)continue
+ let h=l.replace(/\s*\(\d+\)|:|\[|\]/g,'').trim()
+ if(/^(sideboard|maybeboard)$/i.test(h)){skip=true;continue}
+ if(/^(tokens?(?: & extras)?|extras?|considering|acquireboard|companion|outside the game|common|dangerous|elite|horde lord|main(board|deck)?|main deck|deck|commanders?|creatures?|artifacts?|enchantments?|instants?|sorceries|lands?|planeswalkers?|battles?|spells?)$/i.test(h)){skip=false;continue}
+ if(skip||/^(SB:|Sideboard:|Maybeboard:)|\[[^\]]*\b(sideboard|maybeboard)\b/i.test(l)){excluded++;continue}
+ if(/^\s*(#|\/\/)/.test(line))continue
+ let m=l.match(/^(\d+)\s*[x×]?\s+(.+)$/i)
+ if(!m||!+m[1]){bad.push(l);continue}
+ let str=m[2].replace(/\s*(?:\[.*|#.*|\*[FE]+\*.*|<.*|!Foil.*)$/i,'').trim()
+ let parts=str.match(/^(.+?)\s+\(([a-z0-9]{2,9})\)(?:\s+(\S+))?/i)
+ let name=(parts?parts[1]:str).trim(),set=parts?.[2].toLowerCase(),no=parts?.[3]
+ if(!name){bad.push(l);continue}
+ let tags=[...l.matchAll(/\[([^\]]*)\]/g)].flatMap(m=>m[1].replace(/\{[^}]*\}/g,'').split(',')).map(t=>t.trim().toLowerCase())
+ let labels=[...new Set(tags.map(t=>ranks.find(n=>n.toLowerCase()===t)).filter(Boolean))]
+ let rank=labels[0]||''
+ let key=[name.toLowerCase(),set,no,...labels].join('|')
+ total+=+m[1]
+ if(!map.has(key))map.set(key,{name,set,no,labels,rank,count:0})
+ map.get(key).count+=+m[1]
+ }
+ if(bad.length)throw Error('Check these lines (quantity and card name required) — '+bad.slice(0,5).join(' · '))
+ if(!total||total>500)throw Error('Enter a list of 1–500 cards.')
+ return {items:[...map.values()],total,excluded}
+}
+function importPanel(){
+return '<div class="paste"><label for="list"><strong>Paste a deck list</strong> · Archidekt or Moxfield</label><p>Copy the text export, including quantities. '+intro+'</p><textarea id="list" spellcheck="false" placeholder="4x Walking Corpse (ISD) 126 [Creature]&#10;2 Death Baron&#10;8 Swamp" oninput="editList(this.value)">'+esc(hordeStorage.getItem(draftKey)||'')+'</textarea><div class=row>'+btn('Preview deck','previewList()','on')+'<span role=status id="progress"></span></div><div id="review"></div></div>'}
+function editList(v){hordeStorage.setItem(draftKey,v);by('review').innerHTML='';by('progress').textContent='';pending=null;revision++}
+let revision=0,pending=null
+const norm=v=>v.toLowerCase().replace(/[’]/g,"'").normalize('NFD').replace(/\p{M}/gu,'').replace(/\s+/g,' ').trim()
+const api='https://api.scryfall.com/cards/'
+async function query(url,opts){
+ let res=await fetch(api+url,{...opts,signal:AbortSignal.timeout(12000)})
+ if(res.status===404)return null
+ if(!res.ok)throw Error('Scryfall returned '+res.status)
+ return res.json()
+}
+function matchCard(r,c){
+ return [c.name,...(c.card_faces||[]).map(f=>f.name)].some(n=>norm(n)===norm(r.name))&&(!r.set||c.set===r.set)&&(!r.no||c.collector_number===r.no)
+}
+function fillCard(r,c){
+ let face=c.card_faces?.[0]||c,line=face.type_line||c.type_line||''
+ r.type=/\bLand\b/.test(line)?'Swells':/\bCreature\b/.test(line)?'Creature':/Instant|Sorcery/.test(line)?'Spell':'Permanent'
+ r.name=c.name;r.text=face.oracle_text||'';r.img=face.image_uris?.normal||c.image_uris?.normal;r.url=c.scryfall_uri
+ r.p=Math.max(0,parseInt(face.power)||0);r.t=Math.max(1,parseInt(face.toughness)||1)
+ r.variable=r.type==='Creature'&&(!Number.isFinite(+face.power)||!(+face.toughness>0))
+}
+async function previewList(){
+ let stamp=++revision,el=by('progress'),review=by('review');pending=null;review.innerHTML=''
+ try{
+ let data=parseList(by('list').value),items=data.items
+ hordeStorage.setItem(draftKey,by('list').value)
+ el.textContent='Looking up '+items.length+' entries on Scryfall…'
+ try{
+ for(let i=0;i<items.length;i+=75){
+ if(stamp!==revision)return
+ let group=items.slice(i,i+75)
+ let result=await query('collection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifiers:group.map(({name,set,no})=>set&&no?{set,collector_number:no}:set?{name,set}:{name})})})
+ for(let r of group){let c=result.data.find(c=>matchCard(r,c));if(c)fillCard(r,c)}
+ await new Promise(done=>setTimeout(done,140))
+ }
+ }catch{}
+ let failures=0
+ for(let r of items.filter(x=>!x.type)){
+ if(stamp!==revision)return
+ if(failures>=2)break
+ try{
+ let c=await query(r.set&&r.no?r.set+'/'+encodeURIComponent(r.no):'named?exact='+encodeURIComponent(r.name)+(r.set?'&set='+r.set:''))
+ if(c&&matchCard(r,c))fillCard(r,c)
+ }catch{failures++}
+ await new Promise(done=>setTimeout(done,150))
+ }
+ if(stamp!==revision||!el.isConnected)return
+ pending=data
+ for(let r of items)if(!r.type&&r.rank){r.type='Creature';r.variable=true;r.unmatched=true}
+ let missing=items.filter(x=>!x.type||x.unmatched).length
+ el.textContent=data.total+' cards · '+data.excluded+' excluded lines'+(missing?' · '+missing+' unmatched. Check names or choose roles manually.':' · All matched')
+ review.innerHTML='<div class="listgrid">'+items.map((r,i)=>'<div class=tile>'+picture(r)+'<strong>'+r.count+' × '+esc(r.name)+'</strong><p>'+esc([r.set,r.no].filter(Boolean).join(' '))+(r.variable?' · Set variable stats':'')+'</p><select aria-label="Role '+i+'" onchange="this.nextElementSibling.hidden=this.value!==&quot;Creature&quot;" id="role'+i+'">'+['Choose role','Creature','Permanent','Spell','Swells'].map(t=>'<option '+(t===r.type?'selected':'')+'>'+t+'</option>').join('')+'</select><div '+(r.type==='Creature'?'':'hidden')+'>'+rankSelector(r,i)+'<p>Power / toughness</p><input type=number min=0 id="p'+i+'" value="'+(r.p??2)+'"> / <input type=number min=1 id="t'+i+'" value="'+(r.t??2)+'"></div></div>').join('')+'</div><p id="notice" role=status></p>'+btn('Use this deck','acceptList()','primary')
+ }catch(e){el.textContent=e.message}
+}
+function rankSelector(r,i){
+ let hint=r.labels.length>1?'<p>Tags · '+r.labels.join(' / ')+'<br>Choose one rank for all '+r.count+' copies.</p>':''
+ return hint+'<label>Horde rank<select id="rank'+i+'"><option value="">By power</option>'+ranks.map(n=>'<option '+(r.rank===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'
+}
+function picture(r){
+ if(!r.img&&r.set&&r.no){
+ let path=encodeURIComponent(r.set)+'/'+encodeURIComponent(r.no)
+ return '<a class=portrait target=_blank rel=noopener href="https://scryfall.com/card/'+path+'"><img loading=lazy alt="'+esc(r.name)+'" src="https://api.scryfall.com/cards/'+path+'?format=image&amp;version=normal" onerror="this.parentNode.textContent=&quot;View printing ↗&quot;"></a>'
+ }
+ return r.img?'<a class=portrait target=_blank rel=noopener href="'+esc(r.url)+'"><img loading=lazy alt="'+esc(r.name)+'" src="'+esc(r.img)+'" onerror="this.parentNode.textContent=&quot;View on Scryfall ↗&quot;"></a>':artCard(r.name)}
+function acceptList(){
+ if(!pending)return
+ let items=pending.items
+ for(let [i,r] of items.entries()){
+ r.type=by('role'+i).value
+ if(r.type==='Choose role'){by('notice').textContent='Choose a role for '+r.name;by('role'+i).focus();return}
+ r.rank=r.type==='Creature'?(by('rank'+i)?.value??r.rank):''
+ r.p=Math.max(0,Math.floor(+by('p'+i).value));r.t=Math.max(1,Math.floor(+by('t'+i).value))
+ }
+ let stats=[{n:0,z:0,p:2,t:2},...items.map((r,i)=>({n:0,z:0,p:r.p,t:r.t,rank:r.rank,id:i+5})).filter(x=>items[x.id-5].type==='Creature').sort((a,b)=>Math.max(0,ranks.indexOf(a.rank))-Math.max(0,ranks.indexOf(b.rank))||a.p-b.p)]
+ s={opts:s.opts,imported:true,spells:items,stats};undo=[];pending=null;render();window.scrollTo(0,0)
+}
+function importedGallery(){
+ return '<details><summary>Imported deck · '+deckSize()+' cards</summary><p>'+intro+'</p><div class=grid>'+s.spells.map((r,i)=>'<div class=tile>'+picture(r)+'<strong>'+esc(r.name)+'</strong><p>'+(s.deck?s.deck.filter(x=>x===i+5).length+' / '+r.count+' remaining':r.count+' copies')+' · '+r.type+(r.rank?' · '+r.rank:'')+'</p><p>'+esc(r.text||'')+'</p></div>').join('')+'</div></details>'
+}
+function deckSize(){return s.imported?s.spells.reduce((n,r)=>n+r.count,0):100}
+function pickImport(){
+ if(!s.imported&&!s.zombie)hordeStorage.setItem('hordeCustom',JSON.stringify(s))
+ if(!s.imported)s={opts:s.opts,imported:true,stats:[],spells:[]}
+ s.editing=true;undo=[];render()
+}
+function importedTile(x){if(!x.id)return '<strong>Common tokens</strong><p>Last Stand &amp; effects</p>'
+ let r=s.spells[x.id-5];return picture(r)+'<strong>'+esc(r.name)+'</strong><p>'+x.p+'/'+x.t+'</p><p>'+esc(r.text||'')+'</p>'}
+
+</script><script>
+const zombies=['Walking Corpse','Warpath Ghoul','Mass of Ghouls','Death Baron']
+const magic=[
+[4,'Moan of the Unhallowed','Add two Common bodies.'],
+[3,'Endless Ranks of the Dead','Each upkeep, add half the Zombie count, rounded down, as Commons.'],
+[4,'Syphon Soul','Deal 2 to each active survivor. Return that many cards in total.'],
+[4,'Exsanguinate','Drain X life from each active survivor. X is Swells at turn start.']]
+function artCard(name){let n=encodeURIComponent(name);return `<a class=portrait href="https://scryfall.com/search?q=!${n.replaceAll('%20','+').replace(/^/,'%22')}%22" target="_blank" rel="noopener"><img loading="lazy" alt="${name}" src="https://api.scryfall.com/cards/named?exact=${n}&format=image&version=normal" onerror="this.parentNode.textContent='View on Scryfall ↗'"></a>`}
+function gallery(){return '<details><summary>Zombie Horde · Deck list &amp; card gallery</summary><p>75 summons refer to these four displays. The remaining cards are 10 Swells and 15 spells. Select a card to view it on Scryfall.</p><div class=grid>'+[...zombies.map((n,i)=>[[45,20,9,1][i],n,ranks[i]+' summon'+(i===3?' · Other Zombies get +1/+1 and deathtouch.':'')]),...magic].map(([k,n,d])=>'<div class=tile>'+artCard(n)+'<strong>'+k+' × '+n+'</strong><p>'+d+'</p></div>').join('')+'</div></details>'}
+function bonus(i){return s.zombie?Math.max(0,s.stats[3].n-(i===3?1:0)):0}
+function boost(){for(let id of s.perm)if(s.spells[id-5].fx===1){let n=Math.floor(s.stats.reduce((a,c)=>a+c.n,0)/2);s.stats[0].n+=n;log('Endless Ranks added '+n+' Commons.')}}
+function resolveZombie(fx){
+if(fx===0){s.stats[0].n+=2;log('Two Commons joined the horde.')}
+if(fx===2||fx===3){let loss=s.alive*(fx===2?2:s.x);s.life-=loss;log('Survivors lost '+loss+' life.');heal(loss)}}
+const ranks=['Common','Dangerous','Elite','Horde Lord'],key='horde11',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let s=JSON.parse(hordeStorage.getItem(key))||defaults(),undo=[];if(!s.phase&&!s.imported&&!s.zombie&&s.spells.every((x,i)=>x.name==="Spell "+(i+1)))s={...defaults(),opts:s.opts}
+function defaults(zombie=true){if(zombie)return {...defaults(false),zombie,stats:[[2,2],[3,2],[5,3],[2,2]].map(([p,t])=>({p,t,n:0,z:0})),spells:magic.flatMap(([k,name],fx)=>Array.from({length:k},()=>({name,fx,type:fx===1?"Permanent":"Sorcery"})))};return {opts:[1,40,2,3],stats:[2,3,5,7].map(p=>({p,t:p,n:0,z:0})),spells:Array.from({length:15},(_,i)=>({name:'Spell '+(i+1),type:'Sorcery'}))}}
+const btn=(name,action,c='')=>`<button class="${c}" onclick="${action}">${name}</button>`,num=(v,action,min=0)=>`<input type=number min="${min}" value="${v}" onchange="let v=Math.max(${min},Math.trunc(+this.value));${action}">`,field=(i,k)=>num(s.stats[i][k],`s.stats[${i}].${k}=v;s.phase?render():save()`,k=='t'?1:0),row=(a,b)=>`<div class=row><div>${a}</div><div>${b}</div></div>`
+function save(){hordeStorage.setItem(key,JSON.stringify(s))}
+function start(){
+let [n,h,w]=s.opts
+Object.assign(s,{life:n*h,alive:n,w,phase:'Survivors',turn:1,poison:0,deck:shuffle(s.imported?s.spells.flatMap((r,i)=>Array(r.count).fill(i+5)):[45,20,9,1,10].flatMap((n,i)=>Array(n).fill(i)).concat(s.spells.map((_,i)=>5+i))),grave:[],out:[],perm:[],queue:[],log:[],left:Math.floor(n/2),walk:[],hits:[],amount:1})
+undo=[];log('Shuffled '+s.deck.length+' cards.');render()}
+function log(x){s.log.unshift('Turn '+s.turn+' · '+x)}
+function card(i){return i<4?(s.zombie?zombies[i]:ranks[i]):i==4?'Swells':s.spells[i-5].name}
+function last(){return !s.deck.length&&!s.left}
+function draw(){
+if(!s.deck.length&&s.left){s.left--;s.deck=shuffle(s.grave);s.grave=[];log('Reshuffled graveyard.')}
+return s.deck.pop()}
+function damage(n){
+log('Horde takes '+n+' damage.')
+while(n>0&&!last()){let id=draw();if(id!=null){s.grave.push(id);n--}}
+for(let c of s.stats){if(n<=0)break;while(n>0&&c.n){n-=c.t+bonus(s.stats.indexOf(c));c.n--}}}
+function heal(amount=s.amount){let a=shuffle([...s.grave]).slice(0,amount);a.forEach(x=>s.grave.splice(s.grave.indexOf(x),1));s.deck.unshift(...a);log('Returned '+a.length+' cards.')}
+function next(){
+if(s.phase=='Survivors'){
+if(s.turn<s.opts[3]){s.turn++;log('Survivors prepare.');return}
+s.x=s.w;s.phase='Upkeep';if(s.poison)damage(s.poison--);if(s.zombie&&(!last()||s.stats.some(c=>c.n)))boost();log('Horde upkeep. X = '+s.x)}
+else if(s.phase=='Upkeep'){
+let a=[],extra=0
+for(let i=0;i<s.w*s.opts[0];i++){
+if(last()){if(!s.grave.length)break;s.out.push(s.grave.pop());(s.stats.find(x=>x.rank==='Common')||s.stats[0]).n++;extra++}
+else{let c=draw();if(c!=null)a.push(c)}}
+const order=i=>s.imported?({Creature:0,Permanent:1,Spell:2,Swells:3})[s.spells[i-5].type]:i<4?0:i==4?3:s.spells[i-5].type=='Permanent'?1:2
+a.sort((a,b)=>order(a)-order(b))
+if(s.imported)s.shown=[...new Set(a)];s.reveal=a.map(card).concat(extra?['Last Stand × '+extra]:[]).join(' · ')||'No cards'
+log(s.reveal);for(let c of a)if(s.imported&&s.spells[c-5].type==="Creature"){s.stats.find(x=>x.id===c).n++;s.grave.push(c)}else if(c<4){s.stats[c].n++;s.grave.push(c)}else s.queue.push(c)
+finish()}
+else if(s.phase=='Main'){
+s.phase='Combat';let w=shuffle(s.walk.map((_,i)=>i)).sort((i,j)=>s.walk[j]-s.walk[i])
+s.hits=s.stats.map(()=>({block:0,kill:0}));for(let i=s.stats.length-1;i>=0;i--)if(power(i)>0)s.hits[i].target=w.shift()}
+else if(s.phase=='Combat'){
+let d=0;s.hits.forEach(({target,block,kill},i)=>{let n=Math.max(0,power(i)-block),l=Math.min(n,s.walk[target]||0);if(l)s.walk[target]-=l;d+=n-l;s.stats[i].n=Math.max(0,s.stats[i].n-kill)})
+s.walk=s.walk.filter(Boolean);s.life-=d;log('Combat dealt '+d+' to survivors.');s.phase='End'}
+else if(s.phase=='End'){s.stats.forEach(c=>c.z=0);s.phase='Survivors';s.turn++;s.shown=[];s.reveal='';log('Stuns cleared.')}}
+function finish(){while(s.queue[0]===4||(s.imported&&s.spells[s.queue[0]-5]?.type==="Swells")){s.w++;s.grave.push(s.queue.shift())}s.phase=s.queue.length?'Spells':'Main'}
+function cast(ok){let i=s.queue.shift();if(ok&&s.zombie)resolveZombie(s.spells[i-5].fx);(ok&&s.spells[i-5].type=='Permanent'?s.perm:s.grave).push(i);log((ok?'Resolved ':'Countered ')+card(i));finish()}
+function power(i){let c=s.stats[i];return Math.max(0,c.n-c.z)*(c.p+bonus(i))}
+function act(fn){undo.push(JSON.stringify(s));if(undo.length>60)undo.shift();fn();render()}
+function chooseDeck(z){
+if(!s.imported&&!!s.zombie===z)return;undo=[]
+if(!s.imported&&!s.zombie)hordeStorage.setItem('hordeCustom',JSON.stringify(s))
+s={...(z?defaults():JSON.parse(hordeStorage.getItem('hordeCustom'))||defaults(false)),opts:s.opts}
+render()}
+function setup(){
+let [n,h,w,t]=s.opts
+app.innerHTML='<section>'+row('<h2>Game setup</h2>','<small>'+(s.editing?'Import':deckSize()+'-card library')+'</small>')+
+row('<strong>Horde deck</strong><p>'+(s.imported?'Archidekt or Moxfield':s.zombie?'Zombie spells resolve automatically.':'Use your own physical cards.')+'</p>',[true,false].map(z=>btn(z?'Zombie Horde':'Custom','chooseDeck('+z+')',!s.imported&&!!s.zombie===z?'on':'')).join(' ')+btn('Paste deck','pickImport()',s.imported?'on':''))+
+(s.editing?importPanel():s.imported?'<p>'+intro+'</p>'+importedGallery():'')+
+[['Survivors','Players sharing the life pool'],['Survivability',h+' life per survivor'],['Difficulty',w+' starting Swells counters'],['Speed','Horde begins after survivor turn '+t]].map(([title,hint],i)=>`<div class=row><div><strong>${title}</strong><p>${hint}</p></div>${i?'<div class=choice>'+[[''],['Normal','Tough','Reckless'],['Normal','Challenging','Hard'],['Sane','Manic','Lunatic']][i].map((x,j)=>{let v=[0,40-j*10,j+2,3-j][i];return btn(x,'s.opts['+i+']='+v+';render()',v===s.opts[i]?'on':'')}).join('')+'</div>':step(n,'s.opts[0]',1)}</div>`).join('')+
+row(`<strong class=accent>${n*h} shared life</strong>　 ·　${w*n} cards per reveal　 ·　${Math.floor(n/2)} reshuffles`,s.editing?'<p>Preview and use a deck to start.</p>':btn('Start game　→','start()','primary'))+'</section>'+
+(s.imported?'':s.zombie?gallery():'<details><summary>Customize horde　 ·　 4 creatures & 15 spells</summary><p>Sample power and toughness. Match these to your horde sheet. Spell slots refer to your physical cards. Enter names and types here, then resolve effects at the table.</p>'+s.stats.map((c,i)=>row(ranks[i]+' × '+[45,20,9,1][i],field(i,'p')+' / '+field(i,'t'))).join('')+'<p>10 Swells cards complete the library.</p>'+s.spells.map((c,i)=>`<label>${i+1}　<input type=text value="${esc(c.name)}" onchange="s.spells[${i}].name=this.value;save()"> <select onchange="s.spells[${i}].type=this.value;save()"><option>Sorcery</option><option ${c.type=='Permanent'?'selected':''}>Permanent</option></select></label>`).join('')+'</details>')}
+function step(v,path,min=0){return btn('−',`act(()=>${path}=Math.max(${min},${path}-1))`)+num(v,`act(()=>${path}=v)`,min)+btn('+',`act(()=>${path}++)`)}
+function render(){
+save();if(!s.phase)return setup()
+let p=s.phase,c=p=='Combat',q=s.queue[0],end=s.life<=0||!s.alive?'Defeat':last()&&!s.stats.some(x=>x.n)&&!s.queue.length?'Victory':''
+let label={Survivors:'End survivor turn',Upkeep:'Reveal '+s.w*s.opts[0]+' cards',Main:'Begin combat',Combat:'Apply combat',End:'End horde turn'}
+app.innerHTML='<section>'+row('<small>Turn '+s.turn+(last()?'　/　Last Stand':'')+'</small><h2>'+(end||p)+'</h2>',(undo.length?btn('Undo','s=JSON.parse(undo.pop());render()'):'')+' '+btn('New game',"if(confirm(\'Return to setup?\')){s={imported:s.imported,zombie:s.zombie,opts:s.opts,stats:s.stats.map(x=>({...x,n:0,z:0})),spells:s.spells};undo=[];render()}"))+
+row('Shared life '+step(s.life,'s.life',-999),`Library <b>${s.deck.length}</b>　 ·　Reshuffles ${s.left}　 ·　Swells ${s.w}`)+
+(end?'':row('<p>'+({Survivors:s.turn<s.opts[3]?'Horde waits until after turn '+s.opts[3]:'Play together, then start horde upkeep.',Upkeep:'Resolve upkeep triggers. X = '+s.x,Main:'Check bonuses and planeswalkers before combat.',Combat:'Enter absorbed damage and kills below. Pool damage = '+s.hits.reduce((a,h,i)=>a+Math.max(0,power(i)-h.block-(s.walk[h.target]||0)),0),End:'Resolve end triggers before clearing stuns.',Spells:q!=null?(s.imported?picture(s.spells[q-5])+esc(s.spells[q-5].text||'')+' · Resolve at table · X = ':s.zombie?artCard(card(q))+magic[s.spells[q-5].fx][2]+' · X = ':'Resolve at table · X = ')+s.x+' · '+s.spells[q-5].type+' · <b>'+esc(card(q))+'</b>':''}[p])+'</p>',p=='Spells'?btn('Counter','act(()=>cast(false))')+' '+btn('Resolve','act(()=>cast(true))','primary'):btn(label[p]+'　→','act(next)','primary')))+(s.reveal?'<p>Revealed　'+esc(s.reveal)+'</p>'+(s.imported&&s.shown?.length?'<div class="flips">'+s.shown.map(id=>picture(s.spells[id-5])).join('')+'</div>':''):'')+'</section>'+
+'<section><h2>Horde battlefield</h2><div class=grid>'+s.stats.map((x,i)=>s.imported&&i&&!x.n?'':`<div class=tile><small>${s.imported?(x.rank||'Horde'):ranks[i]}</small>${s.imported?importedTile(x):s.zombie?artCard(zombies[i])+'<strong>'+zombies[i]+'</strong><p>'+(x.p+bonus(i))+'/'+(x.t+bonus(i))+(bonus(i)?' · Deathtouch':'')+'</p>':''}<b>${power(i)} <span style="font:14px system-ui">power</span></b><p>Bodies</p>${step(x.n,'s.stats['+i+'].n')}<p>Base power / toughness</p>${field(i,'p')} / ${field(i,'t')}<p>Stunned ${field(i,'z')}</p>${c?'<hr>→ '+(s.hits[i].target==null?'Pool':'Walker '+(s.hits[i].target+1))+'<label>Absorbed '+num(s.hits[i].block,'s.hits['+i+'].block=v;render()')+'</label>Kills '+num(s.hits[i].kill,'s.hits['+i+'].kill=v;render()'):''}</div>`).join('')+'</div>'+
+(s.imported?row('Add a body for an effect','<select id="extra">'+s.stats.map((x,i)=>'<option value="'+i+'">'+(i?esc(card(x.id)):'Common token')+'</option>').join('')+'</select>'+btn('Add','act(()=>s.stats[+by(&quot;extra&quot;).value].n++)')):'')+
+row('Amount '+num(s.amount,'s.amount=v;save()',1)+' '+btn('Damage','act(()=>damage(s.amount))')+' '+btn('Heal','act(heal)'),'Poison '+step(s.poison,'s.poison'))+
+row('Active survivors '+num(s.alive,'act(()=>s.alive=Math.min(s.opts[0],v))')+'　 Swells '+num(s.w,'act(()=>s.w=v)'),btn('Clear all bodies',"if(confirm(\'Remove every body?\'))act(()=>s.stats.forEach(x=>x.n=0))"))+
+row('Planeswalkers · loyalty '+s.walk.map((v,i)=>c?' #'+(i+1)+' ('+v+')':num(v,'act(()=>s.walk['+i+']=v)')+btn('×','act(()=>s.walk.splice('+i+',1))')).join(' '),c?'':btn('+ Walker','act(()=>s.walk.push(3))'))+
+row('Non-combat permanents',s.perm.map((id,i)=>(s.imported?picture(s.spells[id-5]):'')+btn(esc(card(id))+' ×','act(()=>s.grave.push(...s.perm.splice('+i+',1)))')).join(' ')||'None')+'</section>'+
+'<details><summary>Battle log</summary><div id=log>'+s.log.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div></details>'+['grave','out'].map((k,i)=>'<details><summary>'+['Graveyard','Exile'][i]+' · '+s[k].length+'</summary><p>'+esc([...s[k]].reverse().map(card).join(' · '))+'</p></details>').join('')+(s.imported?importedGallery():s.zombie?gallery():'')}
+render()
+
+</script></html>
